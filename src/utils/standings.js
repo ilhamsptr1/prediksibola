@@ -28,7 +28,9 @@ export const calculateStandings = (matches, predictions) => {
       homeGoals = match.score.home;
       awayGoals = match.score.away;
     } else {
-      const pred = predictions.find(p => p.matchId === match.id);
+      const pred = Array.isArray(predictions)
+        ? predictions.find((p) => p.matchId === match.id)
+        : predictions?.[match.id];
       if (pred) {
         homeGoals = pred.homeScore;
         awayGoals = pred.awayScore;

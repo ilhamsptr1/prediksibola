@@ -1,502 +1,419 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+/* ==========================================================================
+   PREDIKSI BOLA - FotMob-Inspired Matte Design System + Signature Identity
+   ========================================================================== */
 
 :root {
-  /* Brand Colors */
-  --primary: #00F5B8;
-  --primary-hover: #00cc6a;
-  --secondary: #00D4FF;
-  --accent: #111827;
-  --accent-glow: rgba(0, 245, 184, 0.15);
-  
-  /* Backgrounds */
-  --bg-main: #070B17;
-  --bg-card: rgba(10, 15, 28, 0.45); /* More transparent for true glass */
-  --bg-glass: rgba(255, 255, 255, 0.02);
-  --bg-glass-hover: rgba(255, 255, 255, 0.05);
+  /* Core FotMob Dark Palette */
+  --fm-bg: #000000;
+  --fm-surface: #1a1a1a;
+  --fm-surface-2: #242424;
+  --fm-surface-3: #2d2d2d;
+  --fm-hover: #262626;
+  --fm-header-bg: #171717;
+  --fm-nav-mobile-bg: #141414;
+  --fm-border: #2a2a2a;
+  --fm-divider: rgba(255, 255, 255, 0.07);
 
-  /* Borders & Depth */
-  --border-glass: rgba(255, 255, 255, 0.04);
-  --border-glow: rgba(0, 245, 184, 0.2);
-  --border-subtle: rgba(255, 255, 255, 0.03);
-  
-  /* Shadows */
-  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-  --shadow-inner: inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
+  /* Text Hierarchy */
+  --fm-text: #ffffff;
+  --fm-text-2: #a3a3a3;
+  --fm-text-3: #737373;
+
+  /* Signature Pitch Emerald Accent */
+  --fm-green: #00d066;
+  --fm-green-hover: #00b85a;
+  --fm-green-soft: rgba(0, 208, 102, 0.13);
+  --fm-green-border: rgba(0, 208, 102, 0.34);
+
+  /* Semantic Status Colors */
+  --fm-red: #e53935;
+  --fm-red-soft: rgba(229, 57, 53, 0.15);
+  --fm-amber: #f59e0b;
+  --fm-amber-soft: rgba(245, 158, 11, 0.14);
+  --fm-blue: #3b82f6;
+  --fm-blue-soft: rgba(59, 130, 246, 0.14);
+
+  /* High-Contrast Active Pill (FotMob hallmark) */
+  --fm-pill-active-bg: #ffffff;
+  --fm-pill-active-text: #000000;
+
+  /* Shadows (minimal elevation only) */
+  --fm-shadow-dropdown: 0 12px 32px rgba(0, 0, 0, 0.65);
 
   /* Typography */
-  --text-main: #ffffff;
-  --text-muted: #9ca3af;
-  
-  /* Spacing */
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 1.5rem;
-  --space-lg: 2rem;
-  --space-xl: 3rem;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Border Radius (Bento) */
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-btn: 14px;
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-lg: 16px;
+  --radius-modal: 18px;
+  --radius-btn: 10px;
   --radius-pill: 9999px;
-  
-  /* Fonts */
-  --font-heading: 'Outfit', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --radius-full: 9999px;
+
+  /* Spacing Scale */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 20px;
+  --sp-4: 24px;
+  --sp-6: 40px;
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 20px;
+  --space-lg: 28px;
+  --space-xl: 36px;
+  --spacing-xl: 20px;
+  --spacing-xxl: 28px;
+
+  /* Typography Scale */
+  --text-tiny: 12px;
+  --text-caption: 13px;
+  --text-card: 16px;
+  --text-hero: 24px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Legacy Token Aliases (keeps secondary pages cohesive) */
+  --primary: var(--fm-green);
+  --primary-color: var(--fm-green);
+  --primary-hover: var(--fm-green-hover);
+  --primary-dim: var(--fm-green-soft);
+  --primary-glow: rgba(0, 208, 102, 0.22);
+  --secondary: #0a0a0a;
+  --accent: var(--fm-green);
+  --bg-main: var(--fm-bg);
+  --bg-card: var(--fm-surface);
+  --bg-glass: var(--fm-surface-2);
+  --bg-glass-hover: var(--fm-hover);
+  --border: var(--fm-border);
+  --border-glass: var(--fm-border);
+  --border-primary: var(--fm-green-border);
+  --border-subtle: var(--fm-divider);
+  --shadow-glass: none;
+  --shadow-inner: none;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --text-main: var(--fm-text);
+  --text-secondary: var(--fm-text-2);
+  --text-muted: var(--fm-text-2);
 }
 
-* {
+/* ── FotMob Light Mode ──────────────────────────────────────────────────── */
+[data-theme='light'] {
+  --fm-bg: #f0f1f3;
+  --fm-surface: #ffffff;
+  --fm-surface-2: #f5f6f8;
+  --fm-surface-3: #e9ebef;
+  --fm-hover: #f3f4f6;
+  --fm-header-bg: #ffffff;
+  --fm-nav-mobile-bg: #ffffff;
+  --fm-border: #e5e7eb;
+  --fm-divider: #eceef2;
+
+  --fm-text: #111827;
+  --fm-text-2: #525866;
+  --fm-text-3: #868c98;
+
+  --fm-green: #00994d;
+  --fm-green-hover: #007f3f;
+  --fm-green-soft: rgba(0, 153, 77, 0.1);
+  --fm-green-border: rgba(0, 153, 77, 0.3);
+
+  --fm-red: #dc2626;
+  --fm-red-soft: rgba(220, 38, 38, 0.1);
+  --fm-amber: #d97706;
+  --fm-amber-soft: rgba(217, 119, 6, 0.12);
+  --fm-blue: #2563eb;
+  --fm-blue-soft: rgba(37, 99, 235, 0.1);
+
+  --fm-pill-active-bg: #111827;
+  --fm-pill-active-text: #ffffff;
+
+  --fm-shadow-dropdown: 0 12px 28px rgba(15, 23, 42, 0.14);
+  --secondary: #ffffff;
+  --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.1);
+}
+
+/* ── Reset & Base ───────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  /* Faster tap response on mobile — no 300ms delay */
   -webkit-tap-highlight-color: transparent;
 }
 
-/* ── Mobile GPU acceleration ── */
 html {
   height: 100%;
-  /* Fills status bar area on Android (Capacitor edge-to-edge) */
-  padding-top: max(24px, env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
+  background-color: var(--fm-bg);
 }
 
 body {
   font-family: var(--font-body);
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  line-height: 1.6;
+  background-color: var(--fm-bg);
+  color: var(--fm-text);
+  line-height: 1.45;
   min-height: 100vh;
-  min-height: 100dvh; /* dynamic viewport height — fixes mobile browser bar */
-  overflow-x: hidden;
-  position: relative;
-  
-  /* Native App Feel */
-  -webkit-touch-callout: none; /* Prevent iOS image popup */
-  -webkit-user-select: none;   /* Prevent text selection */
-  user-select: none;
-
-  /* Performance */
+  min-height: 100dvh;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
-  /* Smooth momentum scroll on iOS */
-  -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
-}
-
-/* ── League Background Image Layer ─────────────────────────────── */
-/* Gambar stadion muncul di z-index -4 (paling bawah), fade in saat liga dipilih */
-body.has-league-bg::before {
-  /* Override layer 1 jadi transparent sedikit agar foto terlihat */
-  background:
-    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(109, 40, 217, 0.20) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 50% at 90% 10%,  rgba(0, 212, 255, 0.12) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 70% at 50% 90%,  rgba(0, 255, 136, 0.08) 0%, transparent 55%),
-    linear-gradient(135deg, rgba(3,5,15,0.82) 0%, rgba(8,13,31,0.78) 40%, rgba(6,9,18,0.82) 100%);
-  animation: auroraPulse 18s ease-in-out infinite alternate;
-}
-
-/* Layer foto stadion */
-body.has-league-bg {
-  --league-bg: none;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--fm-text);
 }
 
-a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-/* ═══════════════════════════════════════════════════════
-   BACKGROUND LAYERS
-   ═══════════════════════════════════════════════════════ */
+button,
+input {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--fm-green);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Suppress legacy decorative layers */
 .league-bg-layer {
-  position: fixed;
-  inset: 0;
-  z-index: -4;
-  background-image: var(--league-bg);
-  background-size: cover;
-  background-position: center 30%;
-  background-repeat: no-repeat;
-  animation: leagueBgZoom 30s ease-in-out infinite alternate;
-  transition: background-image 0.6s ease;
-  will-change: transform;
+  display: none !important;
 }
 
-.league-bg-layer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(7,11,23,0.88) 0%,
-    rgba(7,11,23,0.60) 35%,
-    rgba(7,11,23,0.85) 70%,
-    rgba(7,11,23,0.97) 100%
-  );
+.app-wrapper {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fm-bg);
 }
 
-@keyframes leagueBgZoom {
-  0%   { transform: scale(1.00); }
-  100% { transform: scale(1.05); }
+/* ── Main Container ─────────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 20px 32px;
+  flex: 1;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  background:
-    radial-gradient(ellipse 70% 50% at 10% 15%, rgba(109,40,217,0.18) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 45% at 90% 10%, rgba(0,212,255,0.12) 0%, transparent 55%),
-    radial-gradient(ellipse 55% 65% at 50% 90%, rgba(0,245,184,0.07) 0%, transparent 55%),
-    linear-gradient(160deg, #070B17 0%, #0A0F20 50%, #070B17 100%);
-  animation: auroraPulse 20s ease-in-out infinite alternate;
-}
-
-@keyframes auroraPulse {
-  0%   { opacity: 0.85; }
-  100% { opacity: 1; }
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background-image: radial-gradient(circle, rgba(0,245,184,0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, black 20%, transparent 75%);
-  animation: gridDrift 40s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes gridDrift {
-  0%   { transform: translate(0, 0); }
-  100% { transform: translate(48px, 48px); }
-}
-
-.app-wrapper { position: relative; min-height: 100vh; }
-
-.app-wrapper::before,
-.app-wrapper::after {
-  content: '';
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(90px);
-  pointer-events: none;
-  z-index: -1;
-  animation: orbFloat 22s ease-in-out infinite alternate;
-}
-
-.app-wrapper::before {
-  width: 450px; height: 450px;
-  background: radial-gradient(circle, rgba(109,40,217,0.16) 0%, transparent 70%);
-  top: -80px; left: -120px;
-}
-
-.app-wrapper::after {
-  width: 380px; height: 380px;
-  background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
-  bottom: -60px; right: -80px;
-  animation-duration: 18s;
-  animation-direction: alternate-reverse;
-}
-
-@keyframes orbFloat {
-  0%   { transform: translate(0, 0) scale(1); }
-  50%  { transform: translate(24px, 16px) scale(1.04); }
-  100% { transform: translate(0, 0) scale(1); }
+@media (max-width: 1024px) {
+  .container {
+    padding: 14px 16px 28px;
+  }
 }
 
 @media (max-width: 768px) {
-  .app-wrapper::before, .app-wrapper::after { display: none; }
-  body::after { animation: none; }
-  .league-bg-layer { animation: none; background-position: center center; }
+  .container {
+    padding: 10px 12px calc(76px + env(safe-area-inset-bottom));
+  }
 }
 
-/* ═══════════════════════════════════════════════════════
-   UI COMPONENTS (GLASSMORPHISM 2.0)
-   ═══════════════════════════════════════════════════════ */
-.glass-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid var(--border-glass);
-  box-shadow: var(--shadow-glass), var(--shadow-inner);
-  border-radius: var(--radius-lg);
+/* ── Shared Matte Surfaces (replaces glassmorphism) ─────────────────────── */
+.fm-card,
+.glass-card,
+.glass {
+  background: var(--fm-surface);
+  border: 1px solid var(--fm-border);
+  border-radius: var(--radius-card);
   position: relative;
-  overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .glass-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 40%, transparent 60%, rgba(255,255,255,0.01) 100%);
-  pointer-events: none;
+  display: none;
 }
 
-.glass-card:hover {
-  border-color: rgba(255,255,255,0.1);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.4), inset 0 1px 1px 0 rgba(255,255,255,0.15);
-  transform: translateY(-2px);
-}
-
-.btn-primary {
-  background: rgba(0, 245, 184, 0.1);
-  color: var(--primary);
-  border: 1px solid rgba(0, 245, 184, 0.3);
-  padding: 10px 20px;
-  border-radius: var(--radius-btn);
-  font-weight: 600;
-  font-family: var(--font-heading);
-  cursor: pointer;
-  transition: all 0.3s ease;
+/* ── League Icon Wrapper (guarantees visibility on dark & light themes) ── */
+.league-icon-wrap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  box-shadow: 0 0 15px rgba(0, 245, 184, 0.05);
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
-.btn-primary:hover:not(:disabled) {
-  background: rgba(0, 245, 184, 0.2);
-  border-color: rgba(0, 245, 184, 0.5);
-  box-shadow: 0 0 20px rgba(0, 245, 184, 0.15);
-  transform: translateY(-1px);
+.league-icon-wrap--light {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 2px;
 }
 
-/* ═══════════════════════════════════════════════════════
-   TYPOGRAPHY UTILITIES
-   ═══════════════════════════════════════════════════════ */
-/* Utilities */
+[data-theme='light'] .league-icon-wrap--light {
+  background: transparent;
+  padding: 0;
+}
+
+.league-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.league-icon-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--fm-surface-3);
+  color: var(--fm-text);
+  font-size: 9px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* ── Offline Banner ─────────────────────────────────────────────────────── */
 .global-offline-banner {
   position: fixed;
   top: env(safe-area-inset-top);
   left: 0;
   right: 0;
-  background: #ef4444;
-  color: white;
+  background: var(--fm-red);
+  color: #ffffff;
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 8px 16px;
-  font-size: 0.85rem;
+  font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
+/* ── Typography & Action Utilities ──────────────────────────────────────── */
 .text-gradient {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
+  color: var(--fm-green);
 }
 
 .heading-lg {
-  font-size: clamp(2rem, 5vw, var(--text-hero));
-  letter-spacing: -0.03em;
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
   font-weight: 800;
-  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--fm-text);
 }
 
-.text-muted     { color: var(--text-muted); }
-.text-secondary { color: var(--text-secondary); }
-.text-center    { text-align: center; }
-.subtitle       { font-size: var(--text-caption); color: var(--text-muted); }
+.text-muted { color: var(--fm-text-2); }
+.text-secondary { color: var(--fm-text-2); }
+.text-center { text-align: center; }
+.subtitle { font-size: 13px; color: var(--fm-text-2); }
 
-/* ═══════════════════════════════════════════════════════
-   BUTTON UTILITIES
-   ═══════════════════════════════════════════════════════ */
-.btn {
+.btn-primary {
+  background: var(--fm-green);
+  color: #03130a;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 13px;
+  font-family: var(--font-heading);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-full);
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border: none;
-  outline: none;
+  gap: 7px;
+  min-height: 40px;
 }
 
-.btn-primary {
-  background: var(--primary);
-  color: var(--secondary);
-  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+[data-theme='light'] .btn-primary {
+  color: #ffffff;
 }
 
-.btn-primary:hover {
-  background: var(--primary-hover);
-  transform: scale(1.05);
-  box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+.btn-primary:hover:not(:disabled) {
+  background: var(--fm-green-hover);
 }
 
-.btn-glass {
-  background: var(--bg-glass);
-  color: var(--text-main);
-  border: 1px solid var(--border-glass);
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
-.btn-glass:hover {
-  background: var(--bg-glass-hover);
-  border-color: var(--primary);
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-/* Input Utilities */
-.input-field {
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-md);
-  padding: 0.75rem 1rem;
-  color: var(--text-main);
-  font-family: var(--font-body);
-  width: 100%;
-  transition: all 0.3s ease;
+/* Live indicator dot (marks live matches only, subtle no-glow) */
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fm-red);
+  flex-shrink: 0;
 }
 
-.input-field:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
-}
-
-/* Layout Utilities */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--space-sm);
-}
-
-@media (max-width: 768px) {
-  .container {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
-  }
-}
-
-/* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.6s ease forwards;
+  animation: fadeIn 0.2s ease forwards;
 }
 
-/* Responsive Grid */
-.grid-auto {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 12px;
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
-@media (min-width: 1400px) {
-  .grid-auto {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  }
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
-@media (max-width: 768px) {
-  .grid-auto { grid-template-columns: 1fr; gap: 10px; }
+.spinning {
+  animation: spin 0.8s linear infinite;
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar (subtle matte) */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-main);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-glass);
-  border-radius: 4px;
+  background: var(--fm-border);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: var(--fm-text-3);
 }
 
-/* ═══════════════════════════════════════════════════════
-   MOBILE PERFORMANCE — Reduce heavy effects on phones
-   ═══════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
-  /* Hide scrollbar on mobile (touch scrolling works naturally) */
-  ::-webkit-scrollbar { display: none; }
-  * { scrollbar-width: none; }
-
-  /* Reduce backdrop-filter blur intensity on mobile for performance */
-  .glass,
-  .glass-card,
-  .navbar,
-  .modal-overlay,
-  [class*="glass"] {
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
+  ::-webkit-scrollbar {
+    display: none;
   }
-
-  /* Disable heavy background animations on mobile */
-  .league-bg-layer {
-    animation: none !important;
+  * {
+    scrollbar-width: none;
   }
-
-  /* Aurora pulse animation disabled on mobile */
-  body.has-league-bg::before {
-    animation: none !important;
-  }
-
-  /* Disable ticker scroll animation pause on hover (no hover on touch) */
-  .ticker-track:hover {
-    animation-play-state: running;
-  }
-
-  /* Better touch scrolling for match lists */
-  .match-list,
-  .standings-table,
-  [class*="scroll"] {
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* Improve button tap area for mobile fingers */
-  .btn-primary,
-  .nav-link,
-  .md-pill,
-  .league-pill {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* Prevent layout jumping from safe area on notch phones */
-  .live-ticker-bar {
-    top: calc(84px + env(safe-area-inset-top));
-  }
-}
-
-/* ─ Compact navbar on very small screens ─ */
-@media (max-width: 380px) {
-  .navbar-content { gap: 12px; padding: 0 12px; }
-  .brand-title { font-size: 0.95rem; }
-  .nav-link { padding: 6px 8px; font-size: 10px; }
-  .nav-link svg { width: 16px; height: 16px; }
 }

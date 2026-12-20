@@ -118,12 +118,15 @@ export const fetchGroupStageMatches = async (competitionCode = 'WC') => {
       headers: { 'X-Auth-Token': API_KEY }
     });
 
-    // Handle rate limit — return stale cache (24h) or empty gracefully
     if (response.status === 429) {
       console.warn(`[footballApi] Rate limited for ${competitionCode}. Trying stale cache...`);
       const stale = getStaleCached(competitionCode);
       if (stale) return { matches: stale, isLive: true, error: null, fromCache: true };
-      return { matches: [], isLive: false, error: 'Rate limit (429) — tunggu 1 menit lalu refresh' };
+      if (competitionCode === 'WC') {
+        const fallback = MOCK_MATCHES.map(mapMatchData);
+        return { matches: fallback, isLive: false, error: 'Batas permintaan API tercapai, menampilkan data lokal sementara.' };
+      }
+      return { matches: [], isLive: false, error: 'Batas permintaan API (429), tunggu 1 menit lalu muat ulang.' };
     }
 
     if (!response.ok) {
@@ -171,7 +174,7 @@ export const fetchLeagueStandings = async (competitionCode = 'WC') => {
     if (response.status === 429) {
       const stale = getStaleCached(cacheKey);
       if (stale) return { standings: stale, error: null, fromCache: true };
-      throw new Error('Rate limit (429) — tunggu 1 menit lalu refresh');
+      throw new Error('Batas permintaan API (429), tunggu 1 menit lalu muat ulang.');
     }
     if (!response.ok) {
       if (response.status === 400 && API_KEY !== FALLBACK_KEY) {

@@ -181,7 +181,7 @@ const NewsCard = ({ article }) => {
         ) : (
           <div className="news-img-placeholder"><Newspaper size={32} /></div>
         )}
-        <span className="news-source-badge">{article.sourceFlag} {article.source}</span>
+        <span className="news-source-badge">{article.source}</span>
       </div>
       <div className="news-content">
         <h3 className="news-title">{article.title}</h3>
@@ -278,7 +278,7 @@ const News = () => {
               className={`news-filter-btn ${activeSource === f ? 'active' : ''}`}
               onClick={() => setActiveSource(f)}
             >
-              {src ? `${src.flag} ${f}` : `🌐 ${f}`}
+              {f}
             </button>
           );
         })}

@@ -3,7 +3,7 @@ import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { FIFA_RANKING, FIFA_RANKING_DATE, FIFA_NEXT_UPDATE } from '../data/fifaRanking';
 import './Leaderboard.css';
 
-const MEDAL = ['🥇', '🥈', '🥉'];
+const MEDAL = ['#1', '#2', '#3'];
 
 const CONF_COLORS = {
   UEFA:     { bg: 'rgba(0,100,255,0.15)', border: 'rgba(0,100,255,0.4)', text: '#60a5fa' },
@@ -19,7 +19,7 @@ const CONF_FILTERS = ['Semua', 'UEFA', 'CONMEBOL', 'CAF', 'AFC', 'CONCACAF'];
 const ChangeIcon = ({ change }) => {
   if (change > 0) return <span className="rank-up">▲ {change}</span>;
   if (change < 0) return <span className="rank-down">▼ {Math.abs(change)}</span>;
-  return <span className="rank-same">—</span>;
+  return <span className="rank-same">-</span>;
 };
 
 const Leaderboard = () => {
@@ -43,15 +43,15 @@ const Leaderboard = () => {
         </div>
         <h1 className="heading-lg">FIFA <span className="text-gradient">World Ranking</span></h1>
         <p className="text-muted">
-          Peringkat resmi FIFA/Coca-Cola Men's World Ranking — <strong>{FIFA_RANKING.length}</strong> negara
+          Peringkat resmi FIFA/Coca-Cola Men's World Ranking ({FIFA_RANKING.length} negara)
         </p>
         <div className="lb-update-info">
-          <span>📅 Update terakhir: <strong>{FIFA_RANKING_DATE}</strong></span>
+          <span>Update terakhir: <strong>{FIFA_RANKING_DATE}</strong></span>
           <span className="lb-sep">·</span>
-          <span>🔜 Update berikutnya: <strong>{FIFA_NEXT_UPDATE}</strong></span>
+          <span>Update berikutnya: <strong>{FIFA_NEXT_UPDATE}</strong></span>
         </div>
-        <div className="lb-algo-badge" style={{ background: 'rgba(0,150,255,0.1)', borderColor: 'rgba(0,150,255,0.3)', color: '#60a5fa' }}>
-          Sumber Resmi: FIFA.com — Bukan AI Generated
+        <div className="lb-algo-badge">
+          Sumber resmi: FIFA.com
         </div>
       </header>
 
@@ -96,7 +96,7 @@ const Leaderboard = () => {
         <input
           className="lb-search"
           type="text"
-          placeholder="🔍  Cari negara…"
+          placeholder="Cari negara..."
           value={search}
           onChange={e => setSearch(e.target.value)}
         />

@@ -280,7 +280,7 @@ const Standings = () => {
           <input
             type="text"
             className="standings-search-input"
-            placeholder="🔍  Cari tim..."
+            placeholder="Cari tim..."
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
           />
@@ -404,7 +404,7 @@ const Standings = () => {
         <div className="no-data text-muted">
           <Trophy size={48} style={{ opacity: 0.3, marginBottom: "1rem", display: "block", margin: "0 auto 1rem" }} />
           <p>Data klasemen untuk <strong>{selectedLeague?.name}</strong> belum tersedia.</p>
-          <p style={{ fontSize: "0.85rem", marginTop: "0.5rem" }}>Pastikan API Key sudah terpasang di Vercel.</p>
+          <p style={{ fontSize: "0.85rem", marginTop: "0.5rem" }}>Coba muat ulang halaman atau pilih liga lain.</p>
         </div>
       )}
       {!isLoading && selectedLeague?.hasGroups && groupKeys.length === 0 && (
@@ -414,10 +414,10 @@ const Standings = () => {
       {/* ── Legend ── */}
       {!isLoading && (
         <div className="standings-legend">
-          <span className="legend-item zone-qualified-dot">■ Liga Champions / Lolos</span>
-          <span className="legend-item zone-possible-dot">■ Liga Europa / Berpeluang</span>
-          <span className="legend-item zone-danger-dot">■ Zona Degradasi</span>
-          <span className="legend-item click-hint">👆 Klik tim untuk lihat jadwal</span>
+          <span className="legend-item zone-qualified-dot">Liga Champions / Lolos</span>
+          <span className="legend-item zone-possible-dot">Liga Europa / Berpeluang</span>
+          <span className="legend-item zone-danger-dot">Zona Degradasi</span>
+          <span className="legend-item click-hint">Klik tim untuk melihat jadwal</span>
         </div>
       )}
 

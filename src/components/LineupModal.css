@@ -16,14 +16,13 @@
 .lineup-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(4, 7, 15, 0.92);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.78);
   z-index: 1050;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  animation: lineupFadeIn 0.25s ease;
+  animation: lineupFadeIn 0.2s ease;
 }
 
 @keyframes lineupFadeIn {
@@ -36,25 +35,25 @@
   max-width: 580px;
   height: 92vh;
   max-height: 900px;
-  background: linear-gradient(180deg, #131b2b 0%, #0b101b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
+  background: var(--fm-surface);
+  border: 1px solid var(--fm-border);
+  border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
-  animation: lineupSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: var(--fm-shadow-dropdown);
+  animation: lineupSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes lineupSlideUp {
-  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* ─── Header ─────────────────────────────────────────────────────── */
 .lineup-modal__header {
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--fm-surface-2);
+  border-bottom: 1px solid var(--fm-divider);
   padding: 0.9rem 1.1rem;
   position: relative;
   display: flex;
@@ -63,10 +62,10 @@
 }
 
 .lineup-modal__title {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 1.05rem;
-  color: #fff;
+  font-size: 1rem;
+  color: var(--fm-text);
   display: flex;
   flex-direction: column;
   align-items: center;

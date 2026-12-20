@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { usePredictions } from "../context/PredictionContext";
+import { useFavorites } from "../context/FavoritesContext";
 import { useMatches } from "../hooks/useMatches";
 import { generateMatchStats } from "../services/footballApi";
 import teamRatingsData from "../data/teamRatings.json";
@@ -178,9 +179,11 @@ const MatchDetail = () => {
   const { matchId } = useParams();
   const navigate    = useNavigate();
   const { selectedLeagueCode, generateAIPrediction, getPredictionForMatch } = usePredictions();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const { matches, loading } = useMatches(selectedLeagueCode);
 
   const match = matches.find(m => m.id === matchId);
+  const favorited = match ? isFavorite(match.id) : false;
 
   const [activeTab,    setActiveTab]    = useState("Overview");
   const [isPredicting, setIsPredicting] = useState(false);
@@ -302,10 +305,19 @@ const MatchDetail = () => {
 
   return (
     <div className="match-detail animate-fade-in">
-      {/* ── Back Button ── */}
-      <button className="md-back-btn" onClick={() => navigate(-1)}>
-        <ArrowLeft size={16} /> <span>Kembali</span>
-      </button>
+      <div className="md-top-bar">
+        <button type="button" className="md-back-btn" onClick={() => navigate(-1)}>
+          <ArrowLeft size={15} /> <span>Kembali</span>
+        </button>
+        <button
+          type="button"
+          className={`md-fav-toggle${favorited ? " active" : ""}`}
+          onClick={() => toggleFavorite(match)}
+        >
+          <Star size={14} fill={favorited ? "currentColor" : "none"} />
+          <span>{favorited ? "Tersimpan" : "Favorit"}</span>
+        </button>
+      </div>
 
       {/* ── Hero Section ── */}
       <div className={`md-hero glass-card ${isLive ? "hero-live" : ""}`}>
@@ -483,7 +495,7 @@ const MatchDetail = () => {
             {/* Over/Under */}
             {matchStats && (
               <div className="overview-card glass-card">
-                <h3 className="overview-title">🎲 Over / Under 2.5</h3>
+                <h3 className="overview-title"><BarChart2 size={15} /> Over / Under 2.5</h3>
                 <div className="ou-block">
                   <div className="ou-item over">
                     <span className="ou-pct">{matchStats.overUnder?.over25}%</span>
@@ -501,7 +513,7 @@ const MatchDetail = () => {
             {/* Odds */}
             {matchStats && (
               <div className="overview-card glass-card">
-                <h3 className="overview-title">💹 Odds Prediksi</h3>
+                <h3 className="overview-title"><Activity size={15} /> Rasio Peluang</h3>
                 <div className="odds-row">
                   <div className="odds-box home">
                     <span className="odds-lbl">{match.homeTeam.shortName || match.homeTeam.name}</span>
@@ -685,7 +697,7 @@ const MatchDetail = () => {
             {!h2hLoading && h2hData !== null && h2hData.length > 0 && (
               <>
                 <div className="h2h-header-info glass-card">
-                  <span>📊 {h2hData.length} pertemuan terakhir</span>
+                  <span>{h2hData.length} pertemuan terakhir</span>
                   <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
                     {match.homeTeam.shortName || match.homeTeam.name} vs {match.awayTeam.shortName || match.awayTeam.name}
                   </span>
@@ -715,7 +727,7 @@ const MatchDetail = () => {
             )}
             {!h2hLoading && h2hData !== null && h2hData.length === 0 && (
               <div className="squad-empty glass-card">
-                <p style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>📭</p>
+                <Users size={32} style={{ opacity: 0.3 }} />
                 <p>Belum ada data pertemuan sebelumnya antara kedua tim ini.</p>
               </div>
             )}
@@ -737,7 +749,7 @@ const MatchDetail = () => {
 
             {matchStats && (
               <div className="overview-card glass-card">
-                <h3 className="overview-title">📊 Form 5 Pertandingan Terakhir</h3>
+                <h3 className="overview-title"><BarChart2 size={15} /> Form 5 Pertandingan Terakhir</h3>
                 <div className="form-compare">
                   <div className="form-side">
                     {match.homeTeam.crest && <img src={match.homeTeam.crest} alt="" className="form-crest" />}

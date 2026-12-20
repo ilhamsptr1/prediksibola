@@ -1,30 +1,26 @@
 import React from 'react';
 import { LEAGUES } from '../data/leagues';
+import LeagueIcon from './LeagueIcon';
 import './LeagueSelector.css';
 
 const LeagueSelector = ({ selectedLeague, onSelect }) => {
   return (
-    <div className="league-selector-wrapper">
-      <div className="league-selector">
+    <div className="fm-league-strip-wrap" role="tablist" aria-label="Pilih Liga">
+      <div className="fm-league-strip">
         {LEAGUES.map((league) => {
           const isActive = selectedLeague === league.code;
           return (
             <button
               key={league.code}
-              className={`league-tab ${isActive ? 'active' : ''}`}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`fm-league-pill${isActive ? ' active' : ''}`}
               onClick={() => onSelect(league.code)}
               title={league.name}
-              style={isActive ? { '--league-color': league.color } : {}}
             >
-              <div className="league-icon-container">
-                {league.logo ? (
-                  <img src={league.logo} alt={league.name} className="league-logo" />
-                ) : (
-                  <span className="league-flag">{league.flag}</span>
-                )}
-              </div>
-              <span className="league-name">{league.shortName}</span>
-              {isActive && <span className="league-active-bar" style={{ background: league.color }} />}
+              <LeagueIcon league={league} size={20} />
+              <span className="fm-league-pill-name">{league.shortName}</span>
             </button>
           );
         })}

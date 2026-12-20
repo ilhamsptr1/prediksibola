@@ -198,7 +198,7 @@ const Favorites = () => {
           <CalendarOff size={64} className="fav-empty-icon" />
           <h3>Belum Ada Favorit</h3>
           <p className="text-muted">
-            Tekan ikon ⭐ pada kartu pertandingan atau halaman detail untuk menyimpan pertandingan favorit kamu.
+            Tekan tombol Favorit di halaman detail pertandingan untuk menyimpan pertandingan pilihan Anda.
           </p>
           <button className="btn-primary fav-go-btn" onClick={() => navigate('/')}>
             Lihat Jadwal Pertandingan

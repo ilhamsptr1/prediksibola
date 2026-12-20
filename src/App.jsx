@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 import { PredictionProvider } from './context/PredictionContext';
 import { FavoritesProvider } from './context/FavoritesContext';
 import Navbar from './components/Navbar';
@@ -16,10 +17,8 @@ import Favorites from './pages/Favorites';
 import News from './pages/News';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { Network } from '@capacitor/network';
-import { WifiOff } from 'lucide-react';
+import { WifiOff, AlertTriangle, RefreshCw } from 'lucide-react';
 
-
-// Error Boundary — mencegah blank screen saat ada komponen crash
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -34,26 +33,36 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{
-          minHeight: '100vh', display: 'flex', flexDirection: 'column',
-          alignItems: 'center', justifyContent: 'center',
-          background: '#03050f', color: '#fff', fontFamily: 'Outfit, sans-serif',
-          gap: '1rem', padding: '2rem', textAlign: 'center'
-        }}>
-          <span style={{ fontSize: '3rem' }}>⚠️</span>
-          <h2 style={{ color: '#f87171' }}>Terjadi kesalahan</h2>
-          <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.9rem' }}>
-            {this.state.error?.message || 'Unknown error'}
+        <div
+          style={{
+            minHeight: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'var(--fm-bg, #000)',
+            color: 'var(--fm-text, #fff)',
+            fontFamily: 'var(--font-body, sans-serif)',
+            gap: '12px',
+            padding: '24px',
+            textAlign: 'center',
+          }}
+        >
+          <AlertTriangle size={36} color="#e53935" />
+          <h2 style={{ fontSize: '18px', fontWeight: 700 }}>Terjadi kesalahan</h2>
+          <p style={{ color: 'var(--fm-text-2, #a3a3a3)', fontSize: '13px', maxWidth: '380px' }}>
+            {this.state.error?.message || 'Halaman gagal dimuat.'}
           </p>
           <button
-            onClick={() => { this.setState({ hasError: false }); window.location.reload(); }}
-            style={{
-              marginTop: '1rem', padding: '0.75rem 2rem',
-              background: '#00ff88', color: '#000', border: 'none',
-              borderRadius: '999px', fontWeight: 700, cursor: 'pointer', fontSize: '1rem'
+            onClick={() => {
+              this.setState({ hasError: false });
+              window.location.reload();
             }}
+            className="btn-primary"
+            style={{ marginTop: '8px' }}
           >
-            🔄 Muat Ulang Halaman
+            <RefreshCw size={15} />
+            Muat Ulang Halaman
           </button>
         </div>
       );
@@ -66,17 +75,17 @@ function App() {
   const [isOffline, setIsOffline] = useState(false);
 
   useEffect(() => {
-    // Hide splash screen after React is fully mounted
     const hideSplash = async () => {
       try {
         if (window.Capacitor?.isNativePlatform()) {
           await SplashScreen.hide();
         }
-      } catch (e) {}
+      } catch {
+        // ignore
+      }
     };
     hideSplash();
 
-    // Check current network status
     const checkNetwork = async () => {
       if (window.Capacitor?.isNativePlatform()) {
         const status = await Network.getStatus();
@@ -87,63 +96,64 @@ function App() {
     };
     checkNetwork();
 
-    // Listen for network changes
+    const handleOffline = () => setIsOffline(true);
+    const handleOnline = () => setIsOffline(false);
+
     let networkListener;
     if (window.Capacitor?.isNativePlatform()) {
-      Network.addListener('networkStatusChange', status => {
+      Network.addListener('networkStatusChange', (status) => {
         setIsOffline(!status.connected);
-      }).then(listener => {
+      }).then((listener) => {
         networkListener = listener;
       });
     } else {
-      window.addEventListener('offline', () => setIsOffline(true));
-      window.addEventListener('online', () => setIsOffline(false));
+      window.addEventListener('offline', handleOffline);
+      window.addEventListener('online', handleOnline);
     }
 
     return () => {
       if (networkListener) networkListener.remove();
       if (!window.Capacitor?.isNativePlatform()) {
-        window.removeEventListener('offline', () => setIsOffline(true));
-        window.removeEventListener('online', () => setIsOffline(false));
+        window.removeEventListener('offline', handleOffline);
+        window.removeEventListener('online', handleOnline);
       }
     };
   }, []);
 
   return (
     <ErrorBoundary>
-      <FavoritesProvider>
-        <PredictionProvider>
-          <Router>
-            <div className="app-wrapper">
-              {/* Offline Banner Overlay */}
-              {isOffline && (
-                <div className="global-offline-banner">
-                  <WifiOff size={16} />
-                  <span>Anda sedang offline. Menampilkan data tersimpan.</span>
-                </div>
-              )}
-              {/* Background layer — gambar stadion per liga */}
-              <div className="league-bg-layer" aria-hidden="true" />
-              <Navbar />
-              <LiveTicker />
-              <main className="container">
-                <Routes>
-                  <Route path="/" element={<Dashboard />} />
-                  <Route path="/standings" element={<Standings />} />
-                  <Route path="/leaderboard" element={<Leaderboard />} />
-                  <Route path="/bracket" element={<KnockoutBracket />} />
-                  <Route path="/stats" element={<Stats />} />
-                  <Route path="/match/:matchId" element={<MatchDetail />} />
-                  <Route path="/history" element={<PredictionHistory />} />
-                  <Route path="/favorites" element={<Favorites />} />
-                  <Route path="/news" element={<News />} />
-                </Routes>
+      <ThemeProvider>
+        <FavoritesProvider>
+          <PredictionProvider>
+            <Router>
+              <div className="app-wrapper">
+                {isOffline && (
+                  <div className="global-offline-banner" role="status">
+                    <WifiOff size={15} />
+                    <span>Anda sedang offline. Menampilkan data tersimpan.</span>
+                  </div>
+                )}
+                <Navbar />
+                <LiveTicker />
+                <main className="container">
+                  <Routes>
+                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/standings" element={<Standings />} />
+                    <Route path="/leaderboard" element={<Leaderboard />} />
+                    <Route path="/bracket" element={<KnockoutBracket />} />
+                    <Route path="/stats" element={<Stats />} />
+                    <Route path="/match/:matchId" element={<MatchDetail />} />
+                    <Route path="/history" element={<PredictionHistory />} />
+                    <Route path="/favorites" element={<Favorites />} />
+                    <Route path="/news" element={<News />} />
+                  </Routes>
+                </main>
                 <Footer />
-              </main>
-            </div>
-          </Router>
-        </PredictionProvider>
-      </FavoritesProvider>
+              </div>
+            </Router>
+          </PredictionProvider>
+        </FavoritesProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }
